@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Magical Birthday Celebration!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 25%, #fecfef 75%, #ffd700 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(255, 200, 124, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(255, 154, 158, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(254, 207, 239, 0.3) 0%, transparent 50%);
+      animation: dreamFloat 8s ease-in-out infinite;
+      z-index: -2;
+    }
+    
+    @keyframes dreamFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+      33% { transform: translateY(-15px) rotate(1deg) scale(1.02); }
+      66% { transform: translateY(10px) rotate(-1deg) scale(0.98); }
+    }
+    
+    .magical-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff6b9d, #c44569, transparent 100%);
+      animation: floatMagic 6s linear infinite;
+    }
+    
+    @keyframes floatMagic {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .container {
+      text-align: center;
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.25) 0%, 
+        rgba(255, 255, 255, 0.1) 100%);
+      backdrop-filter: blur(25px);
+      border-radius: 40px;
+      padding: 60px 50px;
+      box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.15),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3),
+        0 0 100px rgba(255, 200, 124, 0.2);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      max-width: 600px;
+      width: 95%;
+      transform: translateY(30px);
+      opacity: 0;
+      animation: grandEntrance 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.3s forwards;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      animation: shimmer 3s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { left: -100%; }
+      50% { left: 100%; }
+      100% { left: 100%; }
+    }
+    
+    @keyframes grandEntrance {
+      0% {
+        transform: translateY(50px) scale(0.8);
+        opacity: 0;
+      }
+      60% {
+        transform: translateY(-10px) scale(1.05);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+    
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e53, #ff6b9d, #c44569, #f8b500, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 4.5rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      animation: rainbowGlow 4s ease-in-out infinite;
+      background-size: 400% 400%;
+      position: relative;
+    }
+    
+    @keyframes rainbowGlow {
+      0%, 100% { 
+        background-position: 0% 50%;
+        filter: drop-shadow(0 0 20px rgba(255, 107, 107, 0.3));
+      }
+      25% { 
+        background-position: 100% 50%;
+        filter: drop-shadow(0 0 20px rgba(255, 142, 83, 0.3));
+      }
+      50% { 
+        background-position: 50% 100%;
+        filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.3));
+      }
+      75% { 
+        background-position: 100% 0%;
+        filter: drop-shadow(0 0 20px rgba(196, 69, 105, 0.3));
+      }
+    }
+    
+    .subtitle {
+      color: #c44569;
+      font-size: 1.4rem;
+      margin-bottom: 35px;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease-out 0.8s forwards;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    @keyframes fadeInUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .cake-container {
+      position: relative;
+      display: inline-block;
+      margin: 40px 0;
+    }
+    
+    #cake {
+      font-size: 10rem;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: inline-block;
+      position: relative;
+      filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.2));
+      z-index: 10;
+    }
+    
+    #cake:hover {
+      transform: scale(1.1) rotate(3deg);
+      filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.3));
+    }
+    
+    .knife {
+      position: absolute;
+      top: 20%;
+      right: -80px;
+      font-size: 3rem;
+      opacity: 0;
+      transform: rotate(-45deg) translateX(100px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: 15;
+      filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+    }
+    
+    .knife.cutting {
+      opacity: 1;
+      transform: rotate(-45deg) translateX(0);
+      animation: cuttingMotion 2s ease-in-out;
+    }
+    
+    @keyframes cuttingMotion {
+      0% { transform: rotate(-45deg) translateX(0) translateY(0); }
+      25% { transform: rotate(-45deg) translateX(-20px) translateY(10px); }
+      50% { transform: rotate(-35deg) translateX(-40px) translateY(20px); }
+      75% { transform: rotate(-25deg) translateX(-30px) translateY(15px); }
+      100% { transform: rotate(-45deg) translateX(0) translateY(0); }
+    }
+    
+    .cake-slice {
+      position: absolute;
+      top: 0;
+      left: 0;
+      font-size: 10rem;
+      opacity: 0;
+      transform: translateX(0) rotate(0deg);
+      transition: all 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    
+    .cake-slice.slice-away {
+      opacity: 1;
+      transform: translateX(80px) translateY(20px) rotate(15deg) scale(0.8);
+      filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.15));
+    }
+    
+    .click-hint {
+      color: #ff6b6b;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeInUp 1.2s ease-out 1.5s forwards, gentlePulse 3s ease-in-out 3s infinite;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
+    }
+    
+    #wishes {
+      display: none;
+      margin-top: 40px;
+      padding: 35px;
+      background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.3), 
+        rgba(255, 255, 255, 0.15));
+      border-radius: 25px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(15px);
+      animation: wishesAppear 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    
+    @keyframes wishesAppear {
+      from {
+        transform: translateY(40px) scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+    
+    .wishes-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #ff6ba4;
+      margin-bottom: 25px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      animation: titleGlow 2s ease-in-out infinite alternate;
+    }
+    
+    @keyframes titleGlow {
+      from { text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 255, 255, 0.1); }
+      to { text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2), 0 0 30px rgba(255, 255, 255, 0.3); }
+    }
+    
+    .wish-item {
+      display: flex;
+      align-items: center;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      border-left: 4px solid rgba(255, 255, 255, 0.3);
+      opacity: 0;
+      transform: translateX(-30px);
+      animation: slideInWish 0.8s ease-out forwards;
+      backdrop-filter: blur(10px);
+    }
+    
+    @keyframes slideInWish {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .wish-item:nth-child(2) { animation-delay: 0.2s; }
+    .wish-item:nth-child(3) { animation-delay: 0.4s; }
+    .wish-item:nth-child(4) { animation-delay: 0.6s; }
+    .wish-item:nth-child(5) { animation-delay: 0.8s; }
+    .wish-item:nth-child(6) { animation-delay: 1.0s; }
+    .wish-item:nth-child(7) { animation-delay: 1.2s; }
+    .wish-item:nth-child(8) { animation-delay: 1.4s; }
+    .wish-item:nth-child(9) { animation-delay: 1.6s; }
+    
+    .wish-emoji {
+      font-size: 2rem;
+      margin-right: 15px;
+      animation: emojiFloat 2s ease-in-out infinite;
+    }
+    
+    @keyframes emojiFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(5deg); }
+    }
+    
+    .wish-text {
+      font-size: 1.1rem;
+      color: darkred;
+      font-weight: 400;
+      line-height: 1.6;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      flex: 1;
+      text-align: left;
+    }
+    
+    .celebration-emojis {
+      font-size: 2rem;
+      margin: 25px 0;
+      animation: celebrationBounce 1.5s ease-in-out infinite;
+    }
+    
+    @keyframes celebrationBounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-15px) scale(1.1); }
+      60% { transform: translateY(-8px) scale(1.05); }
+    }
+    
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    
+    .fireworks {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+    }
+    
+    .firework {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      position: absolute;
+      animation: fireworkExplosion 1.5s ease-out;
+    }
+    
+    @keyframes fireworkExplosion {
+      0% {
+        opacity: 1;
+        transform: scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(2);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .container {
+        padding: 40px 25px;
+        margin: 20px;
+        border-radius: 25px;
+      }
+      
+      h1 {
+        font-size: 3rem;
+      }
+      
+      #cake {
+        font-size: 7rem;
+      }
+      
+      .knife {
+        right: -60px;
+        font-size: 2.5rem;
+      }
+      
+      .wishes-title {
+        font-size: 2.2rem;
+      }
+      
+      .wish-text {
+        font-size: 1rem;
+      }
+      
+      .wish-emoji {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="magical-particles" id="magicalParticles"></div>
+  
+  <div class="container">
+    <h1>✨ Happy Birthday MY  DEAR AMMUKUTTY! ✨</h1>
+    <p class="subtitle">May all your dreams come true on this special day!</p>
+    <p class="click-hint">🎂 Click the cake to cut your first slice! 🔪</p>
+    
+    <div class="cake-container">
+      <div id="cake" onclick="cutCake()">🎂</div>
+      <div class="knife" id="knife">🔪</div>
+      <div class="cake-slice" id="cakeSlice">🍰</div>
+    </div>
+    
+    <div id="wishes">
+      <div class="wishes-title">🌟 Birthday Wishes For You 🌟</div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">💖</div>
+        <div class="wish-text">May your heart be filled with joy, love, and all the wonderful things life has to offer!</div>
+      </div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">🌈</div>
+        <div class="wish-text">Wishing you a rainbow of happiness that brightens every day of your new year!</div>
+      </div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">⭐</div>
+        <div class="wish-text">May you shine brighter than the stars and reach for all your dreams with confidence!</div>
+      </div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">🦋</div>
+        <div class="wish-text">Like a butterfly, may you continue to transform and grow more beautiful with each passing year!</div>
+      </div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">🎁</div>
+        <div class="wish-text">Every day of your life is a precious gift - may this new year unwrap countless blessings!</div>
+      </div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">🌸</div>
+        <div class="wish-text">May your path be lined with beautiful moments, cherished memories, and endless possibilities!</div>
+      </div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">🏆</div>
+        <div class="wish-text">You deserve all the success, happiness, and amazing adventures this world has to offer!</div>
+      </div>
+      
+      <div class="wish-item">
+        <div class="wish-emoji">🌟</div>
+        <div class="wish-text">Remember: You are special, you are loved, and you make the world a better place just by being you!</div>
+      </div>
+      
+      <div class="celebration-emojis">🎉 🎈 🎊 💝 🌟 ✨ 🎂 🥳</div>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="confetti"></canvas>
+  <div class="fireworks" id="fireworks"></div>
+
+  <script>
+    // Create magical floating particles
+    function createMagicalParticles() {
+      const container = document.getElementById('magicalParticles');
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.width = (Math.random() * 8 + 4) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.animationDelay = Math.random() * 6 + 's';
+        particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+        container.appendChild(particle);
+      }
+    }
+    
+    // Enhanced confetti system
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animationId;
+    
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    
+    function createConfettiParticle() {
+      const colors = ['#FF6B9D', '#FF8E53', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FECA57', '#FF9FF3', '#54A0FF'];
+      const shapes = ['circle', 'square', 'triangle', 'heart'];
+      
+      return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        velocityX: (Math.random() - 0.5) * 8,
+        velocityY: Math.random() * 4 + 3,
+        size: Math.random() * 10 + 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        shape: shapes[Math.floor(Math.random() * shapes.length)],
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 15,
+        gravity: 0.15,
+        life: 1,
+        decay: Math.random() * 0.008 + 0.004,
+        wobble: Math.random() * 0.1
+      };
+    }
+    
+    function drawConfettiParticle(particle) {
+      ctx.save();
+      ctx.globalAlpha = particle.life;
+      ctx.translate(particle.x, particle.y);
+      ctx.rotate(particle.rotation * Math.PI / 180);
+      ctx.fillStyle = particle.color;
+      
+      switch(particle.shape) {
+        case 'circle':
+          ctx.beginPath();
+          ctx.arc(0, 0, particle.size, 0, Math.PI * 2);
+          ctx.fill();
+          break;
+        case 'square':
+          ctx.fillRect(-particle.size/2, -particle.size/2, particle.size, particle.size);
+          break;
+        case 'triangle':
+          ctx.beginPath();
+          ctx.moveTo(0, -particle.size);
+          ctx.lineTo(-particle.size, particle.size);
+          ctx.lineTo(particle.size, particle.size);
+          ctx.closePath();
+          ctx.fill();
+          break;
+        case 'heart':
+          const size = particle.size * 0.8;
+          ctx.beginPath();
+          ctx.moveTo(0, size/2);
+          ctx.bezierCurveTo(-size/2, -size/3, -size, -size/3, -size/2, 0);
+          ctx.bezierCurveTo(-size, -size/2, -size/2, -size, 0, -size/4);
+          ctx.bezierCurveTo(size/2, -size, size, -size/2, size/2, 0);
+          ctx.bezierCurveTo(size, -size/3, size/2, -size/3, 0, size/2);
+          ctx.fill();
+          break;
+      }
+      ctx.restore();
+    }
+    
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const particle = particles[i];
+        
+        particle.x += particle.velocityX + Math.sin(particle.y * particle.wobble) * 0.5;
+        particle.y += particle.velocityY;
+        particle.velocityY += particle.gravity;
+        particle.rotation += particle.rotationSpeed;
+        particle.life -= particle.decay;
+        
+        if (particle.life > 0 && particle.y < canvas.height + 100) {
+          drawConfettiParticle(particle);
+        } else {
+          particles.splice(i, 1);
+        }
+      }
+      
+      if (particles.length > 0) {
+        animationId = requestAnimationFrame(updateConfetti);
+      }
+    }
+    
+    // Fireworks system
+    function createFirework(x, y) {
+      const colors = ['#FF6B9D', '#FF8E53', '#4ECDC4', '#45B7D1', '#FECA57'];
+      const fireworksContainer = document.getElementById('fireworks');
+      
+      for (let i = 0; i < 20; i++) {
+        const firework = document.createElement('div');
+        firework.className = 'firework';
+        firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        firework.style.left = x + 'px';
+        firework.style.top = y + 'px';
+        
+        const angle = (i / 20) * Math.PI * 2;
+        const distance = 50 + Math.random() * 100;
+        const endX = x + Math.cos(angle) * distance;
+        const endY = y + Math.sin(angle) * distance;
+        
+        firework.style.setProperty('--endX', endX + 'px');
+        firework.style.setProperty('--endY', endY + 'px');
+        
+        firework.style.animation = `fireworkExplosion 1.5s ease-out`;
+        firework.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+        
+        fireworksContainer.appendChild(firework);
+        
+        setTimeout(() => firework.remove(), 1500);
+      }
+    }
+    
+    let celebrationActive = false;
+    
+    function cutCake() {
+      if (celebrationActive) return;
+      celebrationActive = true;
+      
+      // Knife cutting animation
+      const knife = document.getElementById('knife');
+      knife.classList.add('cutting');
+      
+      // Show cake slice after knife animation
+      setTimeout(() => {
+        const cakeSlice = document.getElementById('cakeSlice');
+        cakeSlice.classList.add('slice-away');
+      }, 1000);
+      
+      // Show wishes
+      setTimeout(() => {
+        document.getElementById('wishes').style.display = 'block';
+      }, 1500);
+      
+      // Start confetti
+      setTimeout(() => {
+        particles = [];
+        for (let i = 0; i < 200; i++) {
+          particles.push(createConfettiParticle());
+        }
+        resizeCanvas();
+        updateConfetti();
+        
+        // Continue adding confetti
+        const confettiInterval = setInterval(() => {
+          for (let i = 0; i < 15; i++) {
+            particles.push(createConfettiParticle());
+          }
+        }, 100);
+        
+        setTimeout(() => clearInterval(confettiInterval), 5000);
+      }, 500);
+      
+      // Create fireworks
+      setTimeout(() => {
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            createFirework(
+              Math.random() * window.innerWidth,
+              Math.random() * (window.innerHeight * 0.6) + 100
+            );
+          }, i * 300);
+        }
+      }, 1000);
+      
+      // Celebration sound
+      try {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Play a series of celebratory tones
+        const notes = [523.25, 659.25, 783.99, 1046.50]; // C, E, G, C octave
+        notes.forEach((freq, i) => {
+          setTimeout(() => {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(freq, audioContext.currentTime);
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.6);
+          }, i * 200);
+        });
+      } catch (e) {
+        console.log('Audio not supported');
+      }
+      
+      // Reset after 15 seconds
+      setTimeout(() => {
+        celebrationActive = false;
+      }, 15000);
+    }
+    
+    // Initialize
+    window.addEventListener('resize', resizeCanvas);
+    createMagicalParticles();
+    
+    // Add periodic magical particles
+    setInterval(createMagicalParticles, 8000);
+    
+    // Add random fireworks occasionally
+    setInterval(() => {
+      if (!celebrationActive && Math.random() < 0.1) {
+        createFirework(
+          Math.random() * window.innerWidth,
+          Math.random() * (window.innerHeight * 0.4) + 100
+        );
+      }
+    }, 10000);
+  </script>
+</body>
+</html>
